@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff0f5">
+<title>A little secret for you ❤️</title>
+<style>
+:root{
+  --pink:#e9a9c0;
+  --rose:#cf7897;
+  --deep:#a94368;
+  --ink:#49333d;
+  --paper:#fffafd;
+  --border:#f1c9d8;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+  color:var(--ink);
+  background:radial-gradient(circle at top,#ffffff 0,#fff0f5 48%,#f9dce7 100%);
+  display:grid;
+  place-items:center;
+  padding:22px;
+  overflow-x:hidden;
+  position:relative;
+}
+.hearts-bg{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+  z-index:0;
+}
+.floating-heart{
+  position:absolute;
+  bottom:-40px;
+  opacity:0;
+  animation:floatUp linear forwards;
+  user-select:none;
+}
+@keyframes floatUp{
+  0%{transform:translateY(0) scale(.85);opacity:0}
+  15%{opacity:.55}
+  85%{opacity:.45}
+  100%{transform:translateY(-110vh) scale(1.15);opacity:0}
+}
+.wrap{width:min(100%,560px);position:relative;z-index:1}
+.panel{
+  background:rgba(255,255,255,.92);
+  border:1px solid var(--border);
+  border-radius:28px;
+  padding:clamp(24px,6vw,42px);
+  box-shadow:0 18px 55px rgba(169,67,104,.14);
+  text-align:center;
+  backdrop-filter:blur(10px);
+  animation:panelIn .38s cubic-bezier(.22,1,.36,1);
+}
+@keyframes panelIn{
+  from{opacity:0;transform:translateY(12px) scale(.985)}
+  to{opacity:1;transform:none}
+}
+.hidden{display:none!important}
+.kicker{color:#b96a88;letter-spacing:2px;font-size:12px;text-transform:uppercase}
+h1{font-size:clamp(27px,7vw,39px);color:var(--deep);margin:12px 0}
+p{font-size:17px;line-height:2;margin:12px 0;white-space:pre-line}
+.small{font-size:13px;color:#a47a89}
+.pass-wrap{position:relative;margin:18px 0}
+input{
+  width:100%;
+  padding:16px 16px 16px 48px;
+  border:1.5px solid #e8b5c8;
+  border-radius:16px;
+  font-size:19px;
+  text-align:center;
+  outline:none;
+  background:#fff;
+  transition:border-color .2s,box-shadow .2s;
+}
+input:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(233,169,192,.28)}
+.toggle-pass{
+  position:absolute;
+  left:10px;
+  top:50%;
+  transform:translateY(-50%);
+  background:transparent;
+  box-shadow:none;
+  padding:6px 10px;
+  color:var(--deep);
+  font-size:15px;
+}
+.shake{animation:shake .35s ease}
+@keyframes shake{
+  0%,100%{transform:translateX(0)}
+  25%{transform:translateX(-7px)}
+  75%{transform:translateX(7px)}
+}
+button{
+  border:0;
+  border-radius:999px;
+  padding:14px 26px;
+  background:linear-gradient(135deg,#e9a9c0,#c96e91);
+  color:#fff;
+  font-size:16px;
+  font-weight:700;
+  cursor:pointer;
+  box-shadow:0 8px 20px rgba(201,110,145,.25);
+  transition:transform .16s ease,opacity .2s ease;
+}
+button:hover{transform:translateY(-1px)}
+button:active{transform:scale(.97)}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:24px}
+.ghost{background:#fff;color:var(--deep);border:1.5px solid #efc3d3;box-shadow:none}
+.card{min-height:320px;display:flex;flex-direction:column;justify-content:center;animation:cardFade .28s ease}
+@keyframes cardFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card h2{color:var(--deep);font-size:24px;margin:10px 0}
+.progress{height:6px;background:#f7dce6;border-radius:999px;margin:0 0 24px;overflow:hidden}
+.progress span{display:block;height:100%;background:linear-gradient(90deg,#e9a9c0,#b8547a);width:0;transition:width .35s ease}
+.heart{font-size:36px;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{transform:scale(1.16)}}
+#error{color:#bd456d;min-height:24px;font-size:14px;margin-top:6px;font-weight:600}
+footer{margin-top:20px;color:#b17c91;font-size:12px}
+</style>
+</head>
+<body>
+<div class="hearts-bg" id="heartsBg" aria-hidden="true"></div>
+
+<main class="wrap">
+  <section class="panel" id="lock">
+    <div class="heart">💗</div>
+    <div class="kicker">a little secret for you</div>
+    <h1>A little world for you</h1>
+    <p>في حكاية صغيرة مستخبية هنا… ومفيش غيرك المفروض يفتحها ❤️</p>
+    <label for="password" class="small">Enter the password</label>
+    <div class="pass-wrap" id="passWrap">
+      <input id="password" type="password" inputmode="numeric" placeholder="Your secret password" autocomplete="off">
+      <button type="button" class="toggle-pass" id="togglePass" aria-label="إظهار أو إخفاء كلمة المرور">👁️</button>
+    </div>
+    <button id="unlock">Unlock my heart ❤️</button>
+    <div id="error"></div>
+    <footer>Made with love, just for you</footer>
+  </section>
+
+  <section class="panel hidden" id="intro">
+    <div class="heart">❤️</div>
+    <div class="kicker">for Abdelrahman</div>
+    <h1>رسالة ليك يا حبيبي</h1>
+    <p>بحبك عشان أنت الوحيد اللي بتفهمني من غير ما أتكلم.
+حنيتك وطيبتك هما اللي مخلييني متمسكة بيك لآخر يوم في عمري.</p>
+    <button id="start">افتح حكايتنا ✨</button>
+  </section>
+
+  <section class="panel hidden" id="story">
+    <div class="progress"><span id="bar"></span></div>
+    <div class="card" id="cardBox">
+      <div class="kicker" id="count"></div>
+      <div class="heart" id="emoji">💌</div>
+      <h2 id="heading"></h2>
+      <p id="message"></p>
+    </div>
+    <div class="actions">
+      <button class="ghost" id="back">رجوع</button>
+      <button id="next">Next ❤️</button>
+    </div>
+  </section>
+
+  <section class="panel hidden" id="ending">
+    <div class="heart">🎆❤️</div>
+    <div class="kicker">a new chapter · 2027</div>
+    <h1>سنة جديدة… وأنت حبيبي</h1>
+    <p>يا عبد الرحمن، مع بداية سنة جديدة، كل اللي بتمناه إن ربنا يديمك في حياتي، ويكتب لنا أيام أحنّ وأجمل من كل اللي فات.
+
+نفسي السنة دي نعيش ذكريات أكتر، نضحك أكتر، نتصالح أسرع، ونفضل سند وأمان لبعض. أتمنى أشوفك دايمًا مبسوط ومرتاح، وأكون أنا من الأسباب اللي بتخلي أيامك أحلى.
+
+شكرًا على كل لحظة حلوة، وعلى كل مرة خفت عليا فيها، وعلى كل تفصيلة صغيرة خلتني أحبك أكتر.
+
+كل سنة وأنت أقرب حد لقلبي، وكل سنة وإحنا بنختار بعض من جديد.
+
+بحبك يا أحلى عبد الرحمن في الدنيا كلها. ❤️</p>
+    <div class="heart">كل سنة وإنت حبيبي 💗</div>
+    <button id="again">اقرأ ذكرياتنا تاني</button>
+  </section>
+</main>
+
+<script>
+const PASSWORD = "2362005";
+const memories = [
+  ["The day I first saw you","فاكر أول مرة شوفتك؟ قلبي كان بيدق ساعتها، وكنت حاسة إن هيبقى في بينا حاجة… بس كنت شايفاك حاجة كبيرة جدًا عليا. ❤️","🌷"],
+  ["The biggest Zbado bottle","فاكر لما طلبت منك عصير، ولقيتك جايبلي أكبر إزازة زبادو شفتها في حياتي؟ 😂❤️ يمكن كانت تفصيلة بسيطة، بس أنا عمري ما نسيتها.","🥤"],
+  ["Our first fight","فاكر أول خناقة بينا لما تليفوني ضاع؟ أنت أول حد لجأتله، ولقيتك واقف جنبي وبتدور عليه معايا بجد، لدرجة إننا اتقابلنا تحت في الدخلي عشان تدور عليه. وقتها حسيت إني مش لوحدي.","📱"],
+  ["Your jealousy","فاكر لما كنت هتضرب واحد عشان غيران عليا؟ 😂❤️ أنا فاكرة الموقف ده كويس، وفاكرة قد إيه كنت بتغير عليا.","🔥"],
+  ["My jealousy","فاكر لما كنت بعيط من كتر غيرتي عليك؟ أصل أنت أكتر شخص بغير عليه، ونفسي يكون ليا لوحدي، ونفسي أفضل مميزة عندك.","🥺"],
+  ["When we were apart","فاكر لما بعدنا عن بعض؟ أنا فاكرة قد إيه حياتي كانت ضلمة من غيرك. ساعتها فهمت قد إيه وجودك فارق معايا وقد إيه أنا متعلقة بيك.","🌧️"],
+  ["Our first hug","فاكر أول حضن بينا في عناية B؟ جه بالصدفة من كتر ما كنا وحشين بعض… بس أنا عمري ما نسيت إحساسي وقتها.","🫂"],
+  ["That special feeling","فاكر أول مرة حسينا إن نفسنا نبوس بعض؟ كان إحساس مختلف، ومن الذكريات اللي كل ما أفتكرها قلبي يبتسم.","💗"],
+  ["You made me feel safe","فاكر لما غيرت عليا واتخانقت عشاني؟ وفاكر كل مرة خوفت عليا فيها؟ أنا أول مرة أحس إن حد خايف عليا بالشكل الفظيع ده. ربنا يديمك في حياتي.","🛡️"],
+  ["The food you shared","فاكر لما ماكنتش أعرف إن الصوصة بتقفل يوم الحد، وأنت أكلتني من الفراخ والفاكهة بتاعتك، وكنا قاعدين عند سرير أربعة؟ أنا استجدعتك وقتها جدًا جدًا، ومش نسيت الموقف.","🍗"],
+  ["Our mango juice","فاكر أول مرة دخت وطلبنا أكل من الصوصة لأول مرة في حياتي؟ كنا قاعدين جنب بعض، وجبتلي عصير مانجا معاك وقعدنا ناكل سوا.","🥭"],
+  ["Feed me, please","فاكر آخر مرة جبتلي فراخ وأكلتني في بقي؟ أنا ببقى مبسوطة أوي لما تيجي تأكلني بإيدك. الحركة دي بتفرحني أكتر ما تتخيل.","🍗"],
+  ["Take care of me","فاكر لما صباعي اتعور؟ فضلت تغسله وتلف عليه بلاستر وكنت قلقان عليا جدًا. أنا فاكرة اهتمامك قبل ما أفتكر الوجع نفسه.","🩹"],
+  ["My personal nurse","فاكر لما تعبت وجيت علقتلي المحلول وحطيتلي فيتامينات فيه؟ حتى وأنا تعبانة، وجودك جنبي كان مطمني.","💉"],
+  ["My favorite place","عارف إيه أكتر مكان بحبه؟ حضنك. كل مرة بكون في حضنك ببقى بجد مش عايزة أقوم. نفسي الوقت يقف شوية وإحنا كده.","🫂"],
+  ["Ten little reasons","بحب إنك بتفهمني من غير ما أتكلم. بحب حنيتك وطيبتك، وخوفك عليا، واهتمامك بالتفاصيل. بحب ضحكتك، ووجودك، وطريقتك معايا. بحب إنك بقيت جزء من يومي ومن قلبي. وبحب كل حاجة بينا.","💞"],
+  ["A little promise","لو رجع بيا الزمن لأول يوم شوفتك فيه، هختارك تاني. نفسي أفضل الشخص اللي تحكيله كل حاجة، ونفضل سند وأمان لبعض مهما الأيام اتغيرت.","🤍"],
+  ["My prayer","ربنا يديمك في حياتي، ويحفظك من كل حاجة وحشة، ويفضل قلبك مرتاح. أنا مش بطلب من الدنيا كتير… بس نفسي أفضل أشوفك بخير وتفضل جنبي.","🤲"],
+  ["My favorite person","يا أحلى عبد الرحمن في الدنيا كلها، أنا بحب كل حاجة بينا؛ ذكرياتنا وضحكنا وخناقاتنا واهتمامك بيا. أنا بحبك، أنا بحبك، أنا بحبك. ❤️","💌"]
+];
+
+let index = 0;
+let heartTimer = null;
+const $ = id => document.getElementById(id);
+
+function show(id) {
+  ["lock","intro","story","ending"].forEach(x => $(x).classList.toggle("hidden", x !== id));
+}
+
+function spawnHeart() {
+  const bg = $("heartsBg");
+  const el = document.createElement("span");
+  const icons = ["💗","❤️","💕","✨"];
+  el.className = "floating-heart";
+  el.textContent = icons[Math.floor(Math.random() * icons.length)];
+  el.style.left = (Math.random() * 94 + 2) + "%";
+  el.style.fontSize = (Math.random() * 14 + 14) + "px";
+  const dur = Math.random() * 4 + 5;
+  el.style.animationDuration = dur + "s";
+  bg.appendChild(el);
+  setTimeout(() => el.remove(), dur * 1000);
+}
+
+function startHearts() {
+  if (heartTimer) return;
+  for (let i = 0; i < 6; i++) setTimeout(spawnHeart, i * 280);
+  heartTimer = setInterval(spawnHeart, 950);
+}
+
+function render() {
+  const m = memories[index];
+  const box = $("cardBox");
+  box.style.animation = "none";
+  void box.offsetWidth;
+  box.style.animation = "cardFade .28s ease";
+  $("count").textContent = `ذكرى ${index + 1} من ${memories.length}`;
+  $("emoji").textContent = m[2];
+  $("heading").textContent = m[0];
+  $("message").textContent = m[1];
+  $("bar").style.width = ((index + 1) / memories.length * 100) + "%";
+  $("back").style.visibility = index === 0 ? "hidden" : "visible";
+  $("next").textContent = index === memories.length - 1 ? "آخر رسالة ❤️" : "Next ❤️";
+}
+
+$("togglePass").onclick = () => {
+  const input = $("password");
+  input.type = input.type === "password" ? "text" : "password";
+};
+
+$("unlock").onclick = () => {
+  const val = $("password").value.trim();
+  if (val === PASSWORD) {
+    $("error").textContent = "";
+    show("intro");
+    startHearts();
+  } else {
+    $("error").textContent = "الباسورد مش صح… جرّب تاني ❤️";
+    const wrap = $("passWrap");
+    wrap.classList.remove("shake");
+    void wrap.offsetWidth;
+    wrap.classList.add("shake");
+  }
+};
+
+$("password").addEventListener("keydown", e => {
+  if (e.key === "Enter") $("unlock").click();
+});
+
+$("start").onclick = () => { index = 0; render(); show("story"); };
+$("next").onclick = () => { if (index < memories.length - 1) { index++; render(); } else show("ending"); };
+$("back").onclick = () => { if (index > 0) { index--; render(); } };
+$("again").onclick = () => { index = 0; render(); show("story"); };
+
+document.addEventListener("keydown", e => {
+  if ($("story").classList.contains("hidden")) return;
+  if (e.key === "ArrowLeft") $("next").click();
+  if (e.key === "ArrowRight") $("back").click();
+});
+</script>
+</body>
+</html>
